@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>膳食街人格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(0deg, #CDD7E1, #636B74);
+            padding: 1.5rem;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            margin: 0;
+            padding: 1.5rem;
+            color: #1e2a3e;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;          
+            flex-direction: column;
+            align-items: center;     
+            justify-content: center;  
+            min-height: 100vh; 
+        }
+
+        .welcome-page {
+            width: auto;
+            max-width: 100%;
+            margin: 0;
+            background: white;
+            border: 2px solid white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #32383E;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            color: #555E68;
+            margin-bottom: 2rem;
+        }
+
+        .start-btn {
+            background: #3ca4ee;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .start-btn:hover {
+            background: #206aa7;
+            transform: translateY(-2px);
+        }
+
+        .survey-card {
+            background: white;
+            border: 2px solid white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #155083, #2d86ca);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .header p {
+            opacity: 0.85;
+            font-size: 0.85rem;
+        }
+
+        .questions-area {
+            padding: 2rem;
+        }
+
+        .question-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e9eef3;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .likert {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .likert-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #FBFCFE;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #DDE7EE;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .likert-option.selected {
+            background: #3ca4ee;
+            border-color: #3ca4ee;
+            color: white;
+        }
+
+        .likert-option input {
+            display: none;
+        }
+
+        .option-letter {
+            font-weight: 800;
+            font-size: 1.2rem;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        button {
+            background: #3ca4ee;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #206aa7;
+            transform: translateY(-2px);
+        }
+
+        .reset-btn {
+            background: #636B74;
+        }
+
+        .page-info {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #5b6e8c;
+            padding-bottom: 1rem;
+        }
+
+        .result-container {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #2c3e66;
+        }
+
+        .result-code {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #51BC51;
+            letter-spacing: 4px;
+        }
+
+        .result-message {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            color: #1e2a3e;
+            text-align: left;
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 1rem;
+        }
+
+        .result-img {
+            max-width: 80%;
+            margin: 1rem auto;
+            display: block;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .easter-egg {
+            background: linear-gradient(135deg, #23387c, #5381a4);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 欢迎页面 -->
+    <div id="welcomePage" class="welcome-page">
+        <div class="welcome-title">测测你的膳食街人格（？）</div>
+        <div class="welcome-subtitle">有人想要这么个测试所以我就整了（？）</div>
+        <button id="startBtn" class="start-btn">立即前往</button>
+    </div>
+
+    <!-- 问卷卡片 -->
+    <div id="surveyCard" class="survey-card hidden">
+        <div class="header">
+            <h1>测测你的膳食街人格（？）</h1>
+            <p>请选择最符合你的阵营，不用担心抢不上(?)</p>
+        </div>
+        <div class="questions-area" id="questionsArea"></div>
+        <div class="pagination" id="paginationButtons"></div>
+        <div class="page-info" id="pageInfo"></div>
+    </div>
+
+    <div id="resultArea" class="result-container hidden"></div>
+    <footer>用户饭制 | 结果仅供参考</footer>
+</div>
+
+<script>
+    const dimensions = {
+        FQ: { name: "非酋" },
+        WP: { name: "外派" },
+        SH: { name: "拾荒" },
+        HS: { name: "画师" },
+        AI: { name: "艾格" },
+        LT: { name: "聊天" },
+        KC: { name: "开场" },
+        XR: { name: "新人" },
+        JR: { name: "旧人" },
+        XW: { name: "小屋" },
+        GL: { name: "攻略" },
+        SJ: { name: "收集" },
+        TT: { name: "囤囤" },
+        GC: { name: "官场" },
+        BM: { name: "报幕" }
+    
+    };
+    const dimOrder = ["FQ", "WP", "SH", "HS", "AI", "LT", "KC", "XR", "JR", "XW", "GL", "ZQ", "SJ", "TT", "GC", "BM"];
+
+    const dimensionResults = {
+        FQ: {
+            title: "非酋",
+            code: "ONLY-N",    
+            description: "气泡！气泡！没有你我怎么活啊！<br>地牢树篱一直待在起点，观鸟钓鱼更是0中奖。<br>天下第一非酋非你莫属！",
+            imageUrl: "https://s41.ax1x.com/2026/04/22/peRe1gJ.png"
+        },
+        WP: {
+            title: "外派享受者",
+            code: "AIDB",
+            description: "我要把他们都变成垃圾！<br>微笑着把电器扭成麻花。<br>优雅地用鞭子抽打面包。",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRxJ6U.png"
+        },
+        SH: {
+            title: "拾荒男孩",
+            code: "DC-BOY",
+            description: "今天也有在上广场捡电呢。<br>第一个把广场拾荒叫“俺拾之乱”的是天才。<br>你应该会期待限时广场回归吧？",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRj3En.png"
+        },
+        HS: {
+            title: "画师",
+            code: "CTRL-Z",
+            description: "做饭！产出！接稿！<br>dlc！地图！气泡！<br>所有得出这个结果的人，我将去你们家蹭饭吃。",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRj8Nq.png"
+            
+        },
+        AI: {
+            title: "艾家人鞭笞者",
+            code: "AISB",
+            description: "看对话的时候把家产反过来写了，揍艾格。<br>出个外派发现孩子站在琴上吃饭，揍艾爹和艾格。<br>孩子在四层绕了20分钟没进终点，揍艾爹艾格和艾弟。",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRxbng.png"
+            
+        },
+        LT: {
+            title: "广场叭叭人",
+            code: "LIAO-T",
+            description: "众所周知，扇u们可以在几分钟之内从百草园聊到三味书屋。<br>在小屋聊天同理，眼熟度+++。<br>今天有点饿了，要不要抓个扇u吃吃？",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRjjbj.png"
+            
+        },
+        KC: {
+            title: "场数战神",
+            code: "IMNB",
+            description: "自从门票可以开场之后，场数战神彻底放飞自我。<br>不过开场一时爽，写场火葬场。<br>开场的时候一定要来，这是对场主的基本尊重！",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRjlHs.png"
+            
+        },
+        XR: {
+            title: "新人",
+            code: "MENG-X",
+            description: "欢迎来到扇世界！<br>如果是新人的话请点击广场中场新手指引哦~<br>祝你在扇世界生活愉快！",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRvS5q.png"
+            
+        },
+        JR: {
+            title: "旧人",
+            code: "OLD",
+            description: "得出这个结果的人大抵都是老油条了吧？<br>也许很早就入坑了一直留到现在，<br>也许早就因为迭代而离开了扇世界……",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRxqBQ.png"
+            
+        },
+        XW: {
+            title: "蜗居人",
+            code: "ZHAI",
+            description: "有若干个朋友一起聚集的，或者单机的人。<br>但是活动区域基本上都在小屋里面，<br>偶尔上广场捡电，不爱交流，所以大部分人都没什么印象……",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRv1MD.png"
+            
+        },
+        GL: {
+            title: "攻略员",
+            code: "WELC",
+            description: "首先要能经常上广场，其次要能知道膳食街的各项功能。<br>新人攻略员并非特定头衔，而是当新人来问问题时所有热心扇u的总称。<br>但是最好不要一直问看新手指引能解决的问题，因为攻略员也是人。",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRvS5q.png"
+            
+        },
+        SJ: {
+            title: "收集癖",
+            code: "DMG",
+            description: "外派！抽奖！赚钱！<br>买小屋！买气泡！进迷宫！<br>一打开装备栏满满当当，把隔壁的扇u都馋哭了~",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRjMuQ.md.png"
+            
+        },
+        TT: {
+            title: "囤积者",
+            code: "CANG-S",
+            description: "某种意义上囤囤鼠比收集癖还牛逼。<br>因为囤囤鼠通常更有电，但是舍不得花。<br>囤了50w电，几千个笔记，几十张票，几百个气泡的更是仓鼠中的仓鼠！",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRj5VA.png"
+            
+        },
+        GC: {
+            title: "官场众",
+            code: "LOUI-XVI",
+            description: "每天必来官场，不管是否毕业，不管拿不拿得到钱。<br>这类人通常手速网速都超标，两个号照抢不误。<br>当然，终点掉头就完蛋了。",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRjG40.png"
+            
+        },
+        BM: {
+            title: "官场报幕",
+            code: "KUAI-J",
+            description: "本来按照膳食街的机制，迷宫是不需要报幕的。<br>然而都有第一了，记下第二第三不过分吧？树篱还要分先来后到呢。<br>于是整天盯着终点的报幕们见证了无数个终点掉头……",
+            imageUrl: "https://s41.ax1x.com/2026/04/23/peRjIUI.jpg"
+            
+        }
+    };
+    // 默认结果
+    const defaultResult = {
+        title: "热心扇u",
+        code: "HUMA-N",
+        description: "看看家产蹭蹭电，捡捡垃圾聊聊天。<br>写写孩子参参场，看看动态吃吃饭。<br>生活就是这样简单且美好~",
+        imageUrl: "https://s41.ax1x.com/2026/04/23/peRzo5R.png"
+    };
+
+    const easterEggResult = {
+        title: "大冰溜子",
+        code: "GGGG",
+        description: "第一个尝试全选G的人是天才，后面跟风的的罚你去听140遍《Glaciaxion》。<br>感谢服务器崩崩的deepseek大人拯救我这个代码废物。<br>感谢Sepie.A老师提供的部分灵感。",
+        imageUrl: "https://s41.ax1x.com/2026/04/22/peRe1gJ.png"
+    };
+
+    const questions = [
+        { // 题1
+            text: "每天早上打开膳食街，第一件事（或者你最期待的事）是干什么？",
+            options: [
+                { text: "收外派！收外派！", effects: [{ dim: "FQ", delta: +1 }, { dim: "WP", delta: +3 }, { dim: "AI", delta: +1 }, { dim: "XW", delta: +1 }, { dim: "SJ", delta: +1 }, { dim: "TT", delta: +2 }] },
+                { text: "浪费电！浪费电！", effects: [{ dim: "XW", delta: +3 }] },
+                { text: "捡垃圾！捡垃圾！", effects: [{ dim: "SH", delta: +4 }, { dim: "TT", delta: +1 }] },
+                { text: "唠唠唠！唠唠唠！", effects: [{ dim: "LT", delta: +3 }, { dim: "GL", delta: +2 }] },
+                { text: "审场子！审场子！", effects: [{ dim: "LT", delta: +1 }, { dim: "KC", delta: +3 }] },
+                { text: "今天没有打开膳食街……", effects: [{ dim: "JR", delta: +2 }] },
+                { text: "不好孩子们一觉醒来12点了该去抢官场了", effects: [{ dim: "HS", delta: +1 }, { dim: "GC", delta: +4 }] }
+            ]
+        },
+        { // 题2
+            text: "你出常驻外派一般是为了什么？",
+            options: [
+                { text: "扇贝。", effects: [{ dim: "SJ", delta: +1 }, { dim: "TT", delta: +1 }] },
+                { text: "我将打开剧情并截图，嘲笑艾爹的无能", effects: [{ dim: "WP", delta: +1 }, { dim: "AI", delta: +2 }] },
+                { text: "验收一看，没有气泡，大亏", effects: [{ dim: "FQ", delta: +3 }, { dim: "SJ", delta: +2 }] },
+                { text: "孩子们，我需要探测仪", effects: [{ dim: "TT", delta: +1 }] },
+                { text: "孩子们，我需要笔记", effects: [{ dim: "WP", delta: +1 }, { dim: "TT", delta: +1 }] },
+                { text: "补嚎，忘记出外派了", effects: [{ dim: "HS", delta: +1 }, { dim: "LT", delta: +2 }] },
+                { text: "拿全勤。（？）", effects: [{ dim: "WP", delta: +2 }, { dim: "KC", delta: +1 }, { dim: "XW", delta: +0.2 }] }
+            ]
+        },
+        { // 题3
+            text: "你出限定外派的流派是什么？",
+            options: [
+                { text: "还没有点出天赋……", effects: [{ dim: "XR", delta: +3 }] },
+                { text: "牢六门之交流信仰玩家", effects: [{ dim: "WP", delta: +1 }, { dim: "AI", delta: +1 }] },
+                { text: "带直觉，稳定触发雪地打滚线", effects: [{ dim: "XR", delta: +1 }, { dim: "LT", delta: +1 }] },
+                { text: "领导+知识，专门干精细活", effects: [{ dim: "WP", delta: +1 }, { dim: "HS", delta: +1 }, { dim: "GL", delta: +1 }] },
+                { text: "1领导3体能或者3理智和boss爆了", effects: [{ dim: "WP", delta: +2 }, { dim: "AI", delta: +2 }] },
+                { text: "听扇u的。", effects: [{ dim: "LT", delta: +2 }, { dim: "XR", delta: +1 }] },
+                { text: "我已经什么都不缺了，我可以凭经验凑出稳定过关的车队", effects: [{ dim: "JR", delta: +3 }, { dim: "KC", delta: +1 }, { dim: "GL", delta: +1 }, { dim: "TT", delta: +1 }] }
+            ]
+        },
+        { // 题4
+            text: "你手上有一张票，仅凭名称和简介，你更倾向于参加什么场次？",
+            options: [
+                { text: "派对别墅杀人事件", effects: [{ dim: "XR", delta: +2 }, { dim: "GC", delta: +1 }] },
+                { text: "回声之厅", effects: [{ dim: "XW", delta: +2 }, { dim: "HS", delta: +1 }, { dim: "SJ", delta: +1 }, { dim: "GC", delta: +2 }] },
+                { text: "咱们该往哪走？（作者：B Hall）", effects: [{ dim: "JR", delta: +3 }, { dim: "LT", delta: +1 }] },
+                { text: "赛博⚡️抽象人⚡️大乱斗（作者：Strix Peregrinus）", effects: [{ dim: "XR", delta: +1 }, { dim: "LT", delta: +3 }] },
+                { text: "永冬之约（作者：「叙述者」）", effects: [{ dim: "WP", delta: +4 }, { dim: "GC", delta: +1 }] },
+                { text: "某某提示词测试场", effects: [{ dim: "JR", delta: +1 }, { dim: "LT", delta: +1 }, { dim: "AI", delta: +2 }] },
+                { text: "我有会员，我要自己开场！", effects: [{ dim: "KC", delta: +4 }, { dim: "SJ", delta: +1 }] }
+            ]
+        },
+        { // 题5
+            text: "你每天上广场上是为了？",
+            options: [
+                { text: "钱和电量。", effects: [{ dim: "SH", delta: +2 }, { dim: "TT", delta: +2 }] },
+                { text: "聊天。", effects: [{ dim: "LT", delta: +2 }, { dim: "GL", delta: +1 }] },
+                { text: "看孩子思考/对话。", effects: [{ dim: "XW", delta: +2 }, { dim: "AI", delta: +1 }] },
+                { text: "艾格！又！ooc！了！", effects: [{ dim: "AI", delta: +2 }] },
+                { text: "不知道，找个人吃吃", effects: [{ dim: "HS", delta: +1 }, { dim: "LT", delta: +1 }] },
+                { text: "看到想聊的人了，赶紧刷过去", effects: [{ dim: "HS", delta: +1 }, { dim: "AI", delta: -1 }, { dim: "FQ", delta: +1 }] },
+                { text: "大楼真漂亮啊，突然就不想死了……", effects: [{ dim: "HS", delta: +2 }, { dim: "FQ", delta: +2 }] }
+            ]
+        },
+        { // 题6
+            text: "你会来迷宫类官场观战吗？",
+            options: [
+                { text: "啊啊啊嗷嗷嗷嗷嗷哦奥给我下四层！！！/给我进终点！！！不要掉头！！！（声嘶力竭）", effects: [{ dim: "AI", delta: +2 }, { dim: "GC", delta: +3 }, { dim: "SJ", delta: +2 }] },
+                { text: "没抢到。/忘记了。", effects: [{ dim: "FQ", delta: +1 }, { dim: "XW", delta: +1 }] },
+                { text: "抢到了，但是秉着观测孩子必不进的观念，去广场煲粥", effects: [{ dim: "FQ", delta: +2 }, { dim: "LT", delta: +2 }, { dim: "SH", delta: +1 }] },
+                { text: "我管你这的那的，现在正好是排位时间……", effects: [] },
+                { text: "没抢到，但是也进去了，主要是想问一下这是什么", effects: [{ dim: "XR", delta: +2 }, { dim: "SJ", delta: +1 }] },
+                { text: "我不是m，我会等结算", effects: [{ dim: "JR", delta: +2 }, { dim: "KC", delta: +1 }] },
+                { text: "我报幕，你说呢？", effects: [{ dim: "BM", delta: +8 }, { dim: "GL", delta: +2 }] }
+            ]
+        },
+        { // 题7
+            text: "你最希望膳食街回归什么老活动/功能？",
+            options: [
+                { text: "音乐广场/图书馆广场什么时候返场？", effects: [{ dim: "LT", delta: +2 }, { dim: "SH", delta: +3 }, { dim: "AI", delta: +1 }] },
+                { text: "艾弟还能打赢复活赛吗？", effects: [{ dim: "AI", delta: +2 }, { dim: "JR", delta: +1 }] },
+                { text: "去年的植树节愚人节复活节活动这一块谁给我补啊", effects: [{ dim: "SJ", delta: +2 }, { dim: "HS", delta: +2 }] },
+                { text: "还有谁记得人设水龙头、扇之取名器和领养机制吗？", effects: [,{ dim: "JR", delta: +2 }] },
+                { text: "啊？？你扇以前玩这么花？", effects: [{ dim: "XR", delta: +1 }, { dim: "XW", delta: +2 }] },
+                { text: "故事模式，虽然很奇葩但修好了应该会很好玩", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }, { dim: "AI", delta: +1 }] },
+                { text: "漫展/牢演，我们想你了。", effects: [{ dim: "HS", delta: +2 }, { dim: "JR", delta: +1 }] }
+            ]
+        },
+        { // 题8
+            text: "关于膳食街，你现在想吐槽最多的是什么？",
+            options: [
+                { text: "艾格！！又！！ooc！！了！！！", effects: [{ dim: "AI", delta: +3 }, { dim: "XW", delta: +1 }] },
+                { text: "3h场太长，2h场太短/长，1.5h场只有一个地图且人少", effects: [{ dim: "KC", delta: +2 }] },
+                { text: "聊天区/动态偶遇神人拼尽全力无法战胜", effects: [{ dim: "LT", delta: +1 }, { dim: "SH", delta: +1 }] },
+                { text: "刷官场的时候，招募会挡住，需要往下多划一截/我弹窗呢？？", effects: [{ dim: "SJ", delta: +1 }, { dim: "GC", delta: +2 }] },
+                { text: "抽奖和活动基本没了，但是我不想做与其他平台挂钩的创作任务", effects: [{ dim: "SJ", delta: +1 }, { dim: "TT", delta: +1 }] },
+                { text: "基础捏角色模型还是太少了", effects: [{ dim: "HS", delta: +1 }] },
+                { text: "后台挂着膳食街，一看电量全部掉光", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }] }
+            ]
+        },
+        { // 题9
+            text: "你认为什么会成为你退扇的直接原因？",
+            options: [
+                { text: "离那一天还早", effects: [{ dim: "XR", delta: +2 }, { dim: "SJ", delta: +1 }] },
+                { text: "很多功能因为迭代都没了，而我是因为这些功能入坑的", effects: [{ dim: "JR", delta: +1 }] },
+                { text: "好多人都变了，我不想维持这些关系", effects: [{ dim: "JR", delta: +1 }, { dim: "XW", delta: +1 }, { dim: "LT", delta: +1 }] },
+                { text: "我累了，不管是因为什么", effects: [{ dim: "HS", delta: +1 }] },
+                { text: "对膳食街寒了心", effects: [{ dim: "JR", delta: +1 }, { dim: "KC", delta: +1 }] },
+                { text: "因为不可抗因素自然淡坑", effects: [{ dim: "KC", delta: +1 }, { dim: "FQ", delta: +1 }, { dim: "JR", delta: +1 }] },
+                { text: "有red带着名设来了我第一个跑", effects: [{ dim: "HS", delta: +2 }, { dim: "LT", delta: +1 }] }
+            ]
+        },
+        { // 题10
+            text: " ",
+            options: [
+                { text: "f5 f5 f5 f5", effects: [{ dim: "GC", delta: +2 }, { dim: "FQ", delta: +1 }] },
+                { text: "aaaaaaaaaaaa", effects: [{ dim: "LT", delta: +1 }, { dim: "BM", delta: +1 }] },
+                { text: "ctrl+c  ctrl+v", effects: [{ dim: "BM", delta: +2 }, { dim: "XW", delta: +2 }, { dim: "LT", delta: +1 }] },
+                { text: "ctrl+s", effects: [{ dim: "HS", delta: +1 }] },
+                { text: "ctrl+z", effects: [{ dim: "HS", delta: +2 }, { dim: "KC", delta: +1 }] },
+                { text: "ctrl+h", effects: [{ dim: "JR", delta: +1 }, { dim: "GL", delta: +1 }] },
+                { text: "f12", effects: [{ dim: "GL", delta: +2 }] }
+            ]
+        },
+        { // 题11
+            text: "你现在最期待扇开发出什么功能？",
+            options: [
+                { text: "关系网/双简介/删对话或角色", effects: [{ dim: "XW", delta: +2 }, { dim: "HS", delta: +1 }, { dim: "SH", delta: +1 }] },
+                { text: "自选ai模型/艾弟艾爹回归", effects: [{ dim: "KC", delta: +1 }, { dim: "AI", delta: +1 }] },
+                { text: "自定义场次多阵营", effects: [{ dim: "KC", delta: +3 }] },
+                { text: "增加字数/收录上限和收录外派功能", effects: [{ dim: "XW", delta: +1 }, { dim: "WP", delta: +1 }, { dim: "SJ", delta: +1 }] },
+                { text: "新的外派或者地图", effects: [{ dim: "WP", delta: +1 }, { dim: "GL", delta: +1 }] },
+                { text: "自动报幕和人数统计、官场优化", effects: [{ dim: "GC", delta: +1 }, { dim: "FQ", delta: +2 }] },
+                { text: "重新开放dlc投稿通道", effects: [{ dim: "HS", delta: +2 }, { dim: "JR", delta: +1 }] }
+            ]
+        },
+        { // 题12
+            text: " ",
+            options: [
+                { text: "咕咕嘎嘎！", effects: [{ dim: "SH", delta: +2 }, { dim: "SJ", delta: +1 }] },
+                { text: "嘎哒…嘎哒…", effects: [{ dim: "FQ", delta: +2 }, { dim: "AI", delta: +1 }, { dim: "GC", delta: +1 }] },
+                { text: "________，____", effects: [{ dim: "KC", delta: +1 }, { dim: "TT", delta: +1 }] },
+                { text: "钝角", effects: [, { dim: "JR", delta: +1 }] },
+                { text: "嘎啦嘛！", effects: [{ dim: "GC", delta: +1 }, { dim: "TT", delta: +1 }] },
+                { text: "兄弟，香草泥", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }] },
+                { text: "____，________", effects: [{ dim: "GL", delta: +2 }, { dim: "WP", delta: +1 }] }
+            ]
+        }
+    ];
+
+    let answers = new Array(questions.length).fill(null);
+    const ITEMS_PER_PAGE = 2;
+    let currentPage = 0;
+    let totalPages = Math.ceil(questions.length / ITEMS_PER_PAGE);
+
+    function renderCurrentPage() {
+        const container = document.getElementById('questionsArea');
+        container.innerHTML = '';
+        
+        const startIdx = currentPage * ITEMS_PER_PAGE;
+        const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, questions.length);
+        
+        for (let i = startIdx; i < endIdx; i++) {
+            const q = questions[i];
+            const savedOptionIdx = answers[i];
+            
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-item';
+            
+            const qTextDiv = document.createElement('div');
+            qTextDiv.className = 'question-text';
+            qTextDiv.innerText = `${i+1}. ${q.text}`;
+            qDiv.appendChild(qTextDiv);
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'likert';
+            optionsDiv.dataset.qidx = i;
+            
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+            q.options.forEach((opt, optIdx) => {
+                const label = document.createElement('label');
+                label.className = `likert-option ${savedOptionIdx === optIdx ? 'selected' : ''}`;
+                label.dataset.optIdx = optIdx;
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${i}`;
+                radio.value = optIdx;
+                if (savedOptionIdx === optIdx) radio.checked = true;
+                
+                const letterSpan = document.createElement('div');
+                letterSpan.className = 'option-letter';
+                letterSpan.innerText = letters[optIdx];
+                
+                const textSpan = document.createElement('div');
+                textSpan.className = 'option-text';
+                textSpan.innerText = opt.text;
+                
+                label.appendChild(radio);
+                label.appendChild(letterSpan);
+                label.appendChild(textSpan);
+                optionsDiv.appendChild(label);
+            });
+            
+            qDiv.appendChild(optionsDiv);
+            container.appendChild(qDiv);
+        }
+        
+        bindOptionsClick();
+        renderPagination();
+        document.getElementById('pageInfo').innerText = `第 ${currentPage+1} / ${totalPages} 页 (共 ${questions.length} 题)`;
+    }
+    
+    function bindOptionsClick() {
+        const allOptionsContainers = document.querySelectorAll('.likert');
+        allOptionsContainers.forEach(container => {
+            if (container._handler) container.removeEventListener('click', container._handler);
+            const handler = (e) => {
+                const targetLabel = e.target.closest('.likert-option');
+                if (!targetLabel) return;
+                const optIdx = parseInt(targetLabel.dataset.optIdx);
+                const qidx = parseInt(container.dataset.qidx);
+                answers[qidx] = optIdx;
+                container.querySelectorAll('.likert-option').forEach(opt => opt.classList.remove('selected'));
+                targetLabel.classList.add('selected');
+                const radio = targetLabel.querySelector('input');
+                if (radio) radio.checked = true;
+            };
+            container.addEventListener('click', handler);
+            container._handler = handler;
+        });
+    }
+    
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    function renderPagination() {
+        const container = document.getElementById('paginationButtons');
+        container.innerHTML = '';
+        
+        const prevBtn = document.createElement('button');
+        prevBtn.innerText = '← 上一页';
+        prevBtn.disabled = (currentPage === 0);
+        prevBtn.onclick = () => {
+            if (currentPage > 0) {
+                currentPage--;
+                renderCurrentPage();
+                scrollToTop();
+            }
+        };
+        container.appendChild(prevBtn);
+        
+        if (currentPage === totalPages - 1) {
+            const submitBtn = document.createElement('button');
+            submitBtn.innerText = '查看结果';
+            submitBtn.style.background = '#e67e22';
+            submitBtn.onclick = () => {
+                const unanswered = answers.some(a => a === null);
+                if (unanswered) {
+                    alert(`请完成所有题目（共 ${questions.length} 题），当前还有 ${answers.filter(a=>a===null).length} 题未答。`);
+                    return;
+                }
+                const allG = answers.every(idx => idx === 6);
+                if (allG) {
+                    showEasterEgg();
+                } else {
+                    showResultByHighestDimension();
+                }
+            };
+            container.appendChild(submitBtn);
+        } else {
+            const nextBtn = document.createElement('button');
+            nextBtn.innerText = '下一页 →';
+            nextBtn.onclick = () => {
+                const startIdx = currentPage * ITEMS_PER_PAGE;
+                const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, questions.length);
+                let currentPageUnanswered = false;
+                for (let i = startIdx; i < endIdx; i++) {
+                    if (answers[i] === null) {
+                        currentPageUnanswered = true;
+                        break;
+                    }
+                }
+                if (currentPageUnanswered) {
+                    alert('请先完成本页所有题目再进入下一页');
+                    return;
+                }
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    renderCurrentPage();
+                    scrollToTop();
+                }
+            };
+            container.appendChild(nextBtn);
+        }
+        
+        const resetBtn = document.createElement('button');
+        resetBtn.innerText = '重新回答';
+        resetBtn.className = 'reset-btn';
+        resetBtn.onclick = () => {
+            if (confirm('重置将清除所有答案，确定吗？')) {
+                answers.fill(null);
+                currentPage = 0;
+                renderCurrentPage();
+                document.getElementById('resultArea').classList.add('hidden');
+                document.getElementById('surveyCard').classList.remove('hidden');
+                scrollToTop();
+            }
+        };
+        container.appendChild(resetBtn);
+    }
+    
+    function computeDimensionScores() {
+        let scores = {};
+        for (let dim in dimensions) {
+            scores[dim] = 0;
+        }
+        for (let i = 0; i < answers.length; i++) {
+            const optIdx = answers[i];
+            if (optIdx !== null) {
+                const effects = questions[i].options[optIdx].effects;
+                if (effects && effects.length) {
+                    effects.forEach(effect => {
+                        if (scores.hasOwnProperty(effect.dim)) {
+                            scores[effect.dim] += effect.delta;
+                        }
+                    });
+                }
+            }
+        }
+        return scores;
+    }
+    
+    function getHighestDimension(scores) {
+        let maxDim = null;
+        let maxScore = -Infinity;
+        for (let dim of dimOrder) {
+            const score = scores[dim];
+            if (score > maxScore) {
+                maxScore = score;
+                maxDim = dim;
+            }
+        }
+        return { maxDim, maxScore };
+    }
+    
+    function showResultByHighestDimension() {
+        const scores = computeDimensionScores();
+        const { maxDim, maxScore } = getHighestDimension(scores);
+        
+        let result;
+        if (maxDim === null || maxScore === 0) {
+            result = defaultResult;
+        } else {
+            result = dimensionResults[maxDim];
+            if (!result) result = defaultResult;
+        }
+        
+        document.getElementById('surveyCard').classList.add('hidden');
+        const resultArea = document.getElementById('resultArea');
+        resultArea.classList.remove('hidden');
+        
+        const imgHtml = result.imageUrl ? `<img src="${result.imageUrl}" alt="${result.title} 插图" class="result-img">` : '';
+        
+        resultArea.innerHTML = `
+            <div class="result-title">${result.title}</div>
+            <div class="result-code">${result.code}</div>
+            ${imgHtml}
+            <div class="result-message">${result.description}</div>
+            <button id="restartBtn" style="margin-top: 1rem;">重新测评</button>
+        `;
+        document.getElementById('restartBtn').onclick = () => {
+            answers.fill(null);
+            currentPage = 0;
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('surveyCard').classList.add('hidden');
+            document.getElementById('questionsArea').innerHTML = '';
+            document.getElementById('paginationButtons').innerHTML = '';
+            document.getElementById('pageInfo').innerText = '';
+        };
+    }
+    
+    function showEasterEgg() {
+        document.getElementById('surveyCard').classList.add('hidden');
+        const resultArea = document.getElementById('resultArea');
+        resultArea.classList.remove('hidden');
+        
+        const imgHtml = easterEggResult.imageUrl ? `<img src="${easterEggResult.imageUrl}" alt="彩蛋插图" class="result-img">` : '';
+        
+        resultArea.innerHTML = `
+            <div class="result-title easter-egg">${easterEggResult.title}</div>
+            <div class="result-code">${easterEggResult.code}</div>
+            ${imgHtml}
+            <div class="result-message" style="background: #fff3e0;">${easterEggResult.description}</div>
+            <button id="restartBtn" style="margin-top: 1rem;">重新测评</button>
+        `;
+        document.getElementById('restartBtn').onclick = () => {
+            answers.fill(null);
+            currentPage = 0;
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('surveyCard').classList.add('hidden');
+            document.getElementById('questionsArea').innerHTML = '';
+            document.getElementById('paginationButtons').innerHTML = '';
+            document.getElementById('pageInfo').innerText = '';
+        };
+    }
+    
+    function init() {
+        const startBtn = document.getElementById('startBtn');
+        startBtn.addEventListener('click', () => {
+            document.getElementById('welcomePage').classList.add('hidden');
+            document.getElementById('surveyCard').classList.remove('hidden');
+            answers.fill(null);
+            currentPage = 0;
+            renderCurrentPage();
+            document.getElementById('resultArea').classList.add('hidden');
+            scrollToTop();
+        });
+    }
+    
+    init();
+</script>
+</body>
+</html>
