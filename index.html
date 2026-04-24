@@ -26,10 +26,10 @@
         .container {
             width: 90%;
             max-width: 1000px;
-            margin: 0 auto;          
+            margin: 0 auto;           /* 水平居中 */
             flex-direction: column;
-            align-items: center;     
-            justify-content: center;  
+            align-items: center;      /* 让内部的 .welcome-page 水平居中 */
+            justify-content: center;  /* 可选，垂直居中 */
             min-height: 100vh; 
         }
 
@@ -265,18 +265,16 @@
 </head>
 <body>
 <div class="container">
-    <!-- 欢迎页面 -->
     <div id="welcomePage" class="welcome-page">
         <div class="welcome-title">测测你的膳食街人格（？）</div>
         <div class="welcome-subtitle">有人想要这么个测试所以我就整了（？）</div>
         <button id="startBtn" class="start-btn">立即前往</button>
     </div>
 
-    <!-- 问卷卡片 -->
     <div id="surveyCard" class="survey-card hidden">
         <div class="header">
             <h1>测测你的膳食街人格（？）</h1>
-            <p>请选择最符合你的阵营，不用担心抢不上(?)</p>
+            <p>请选择最符合你的阵营，允许多选！</p>
         </div>
         <div class="questions-area" id="questionsArea"></div>
         <div class="pagination" id="paginationButtons"></div>
@@ -299,21 +297,22 @@
         XR: { name: "新人" },
         JR: { name: "旧人" },
         XW: { name: "小屋" },
+        YQ: { name: "有钱" },
+        JC: { name: "家产" },
         GL: { name: "攻略" },
         SJ: { name: "收集" },
         TT: { name: "囤囤" },
         GC: { name: "官场" },
         BM: { name: "报幕" }
-    
     };
-    const dimOrder = ["FQ", "WP", "SH", "HS", "AI", "LT", "KC", "XR", "JR", "XW", "GL", "ZQ", "SJ", "TT", "GC", "BM"];
+    const dimOrder = ["FQ", "WP", "SH", "HS", "AI", "LT", "KC", "XR", "JR", "XW", "YQ", "JC", "GL", "SJ", "TT", "GC", "BM"];
 
-    const dimensionResults = {
+    const dimensionResults = { 
         FQ: {
             title: "非酋",
-            code: "ONLY-N",    
+            code: "ONLY-N",      
             description: "气泡！气泡！没有你我怎么活啊！<br>地牢树篱一直待在起点，观鸟钓鱼更是0中奖。<br>天下第一非酋非你莫属！",
-            imageUrl: "https://s41.ax1x.com/2026/04/22/peRe1gJ.png"
+            imageUrl: "https://s41.ax1x.com/2026/04/24/pefp6sK.png"
         },
         WP: {
             title: "外派享受者",
@@ -376,6 +375,20 @@
             imageUrl: "https://s41.ax1x.com/2026/04/23/peRv1MD.png"
             
         },
+        YQ: {
+            title: "有钱人",
+            code: "MONE-Y",
+            description: "开包场如呼吸的有钱人。<br>买小纯白和粉红小屋如呼吸的有钱人。<br>集齐三个年费小屋如呼吸的有钱人……",
+            imageUrl: "https://s41.ax1x.com/2026/04/24/pefpYrT.png"
+            
+        },
+        JC: {
+            title: "直说大概过不了审人",
+            code: "WCES-A",
+            description: "情人节/七夕节我单身，但是我的家产一定要大搞特搞！<br>线下可能不会，但线上百分百恐怖的那帮人！<br>兄弟兄弟，我们来搞基吧！",
+            imageUrl: "https://s41.ax1x.com/2026/04/24/pefpJMV.png"
+            
+        },
         GL: {
             title: "攻略员",
             code: "WELC",
@@ -412,27 +425,25 @@
             
         }
     };
-    // 默认结果
     const defaultResult = {
         title: "热心扇u",
         code: "HUMA-N",
         description: "看看家产蹭蹭电，捡捡垃圾聊聊天。<br>写写孩子参参场，看看动态吃吃饭。<br>生活就是这样简单且美好~",
         imageUrl: "https://s41.ax1x.com/2026/04/23/peRzo5R.png"
     };
-
     const easterEggResult = {
         title: "大冰溜子",
         code: "GGGG",
         description: "第一个尝试全选G的人是天才，后面跟风的的罚你去听140遍《Glaciaxion》。<br>感谢服务器崩崩的deepseek大人拯救我这个代码废物。<br>感谢Sepie.A老师提供的部分灵感。",
-        imageUrl: "https://s41.ax1x.com/2026/04/22/peRe1gJ.png"
+        imageUrl: "https://s41.ax1x.com/2026/04/24/pefpyM6.png"
     };
 
-    const questions = [
+     const questions = [
         { // 题1
             text: "每天早上打开膳食街，第一件事（或者你最期待的事）是干什么？",
             options: [
                 { text: "收外派！收外派！", effects: [{ dim: "FQ", delta: +1 }, { dim: "WP", delta: +3 }, { dim: "AI", delta: +1 }, { dim: "XW", delta: +1 }, { dim: "SJ", delta: +1 }, { dim: "TT", delta: +2 }] },
-                { text: "浪费电！浪费电！", effects: [{ dim: "XW", delta: +3 }] },
+                { text: "浪费电！浪费电！", effects: [{ dim: "XW", delta: +3 }, { dim: "YQ", delta: +1 }, { dim: "JC", delta: +3 }] },
                 { text: "捡垃圾！捡垃圾！", effects: [{ dim: "SH", delta: +4 }, { dim: "TT", delta: +1 }] },
                 { text: "唠唠唠！唠唠唠！", effects: [{ dim: "LT", delta: +3 }, { dim: "GL", delta: +2 }] },
                 { text: "审场子！审场子！", effects: [{ dim: "LT", delta: +1 }, { dim: "KC", delta: +3 }] },
@@ -448,7 +459,7 @@
                 { text: "验收一看，没有气泡，大亏", effects: [{ dim: "FQ", delta: +3 }, { dim: "SJ", delta: +2 }] },
                 { text: "孩子们，我需要探测仪", effects: [{ dim: "TT", delta: +1 }] },
                 { text: "孩子们，我需要笔记", effects: [{ dim: "WP", delta: +1 }, { dim: "TT", delta: +1 }] },
-                { text: "补嚎，忘记出外派了", effects: [{ dim: "HS", delta: +1 }, { dim: "LT", delta: +2 }] },
+                { text: "补嚎，忘记出外派了", effects: [{ dim: "HS", delta: +1 }, { dim: "LT", delta: +2 }, { dim: "JC", delta: +3 }] },
                 { text: "拿全勤。（？）", effects: [{ dim: "WP", delta: +2 }, { dim: "KC", delta: +1 }, { dim: "XW", delta: +0.2 }] }
             ]
         },
@@ -465,9 +476,21 @@
             ]
         },
         { // 题4
+            text: "如果你没钱下地牢，你会？",
+            options: [
+                { text: "什么是地牢？", effects: [{ dim: "XR", delta: +3 }] },
+                { text: "篱鱼鸟先攒攒吧", effects: [{ dim: "GC", delta: +1 }, { dim: "AI", delta: +1 }] },
+                { text: "开冲！", effects: [{ dim: "XR", delta: +1 }, { dim: "YQ", delta: +3 }] },
+                { text: "孩子们我有票，可惜地牢不给用", effects: [{ dim: "TT", delta: +2 }, { dim: "KC", delta: +1 }] },
+                { text: "画地图，一次+600", effects: [{ dim: "HS", delta: +2 }, { dim: "YQ", delta: +2 }] },
+                { text: "等广场活动的时候捡", effects: [{ dim: "SH", delta: +2 }, { dim: "XR", delta: +1 }] },
+                { text: "钝角", effects: [{ dim: "JR", delta: +3 }, { dim: "KC", delta: +1 }, { dim: "GL", delta: +1 }, { dim: "TT", delta: +1 }] }
+            ]
+        },
+        { // 题5
             text: "你手上有一张票，仅凭名称和简介，你更倾向于参加什么场次？",
             options: [
-                { text: "派对别墅杀人事件", effects: [{ dim: "XR", delta: +2 }, { dim: "GC", delta: +1 }] },
+                { text: "派对别墅杀人事件", effects: [{ dim: "XR", delta: +2 }, { dim: "GC", delta: +1 }, { dim: "JR", delta: +1 }] },
                 { text: "回声之厅", effects: [{ dim: "XW", delta: +2 }, { dim: "HS", delta: +1 }, { dim: "SJ", delta: +1 }, { dim: "GC", delta: +2 }] },
                 { text: "咱们该往哪走？（作者：B Hall）", effects: [{ dim: "JR", delta: +3 }, { dim: "LT", delta: +1 }] },
                 { text: "赛博⚡️抽象人⚡️大乱斗（作者：Strix Peregrinus）", effects: [{ dim: "XR", delta: +1 }, { dim: "LT", delta: +3 }] },
@@ -476,7 +499,7 @@
                 { text: "我有会员，我要自己开场！", effects: [{ dim: "KC", delta: +4 }, { dim: "SJ", delta: +1 }] }
             ]
         },
-        { // 题5
+        { // 题6
             text: "你每天上广场上是为了？",
             options: [
                 { text: "钱和电量。", effects: [{ dim: "SH", delta: +2 }, { dim: "TT", delta: +2 }] },
@@ -488,7 +511,7 @@
                 { text: "大楼真漂亮啊，突然就不想死了……", effects: [{ dim: "HS", delta: +2 }, { dim: "FQ", delta: +2 }] }
             ]
         },
-        { // 题6
+        { // 题7
             text: "你会来迷宫类官场观战吗？",
             options: [
                 { text: "啊啊啊嗷嗷嗷嗷嗷哦奥给我下四层！！！/给我进终点！！！不要掉头！！！（声嘶力竭）", effects: [{ dim: "AI", delta: +2 }, { dim: "GC", delta: +3 }, { dim: "SJ", delta: +2 }] },
@@ -500,19 +523,31 @@
                 { text: "我报幕，你说呢？", effects: [{ dim: "BM", delta: +8 }, { dim: "GL", delta: +2 }] }
             ]
         },
-        { // 题7
+        { // 题8
+            text: "在你攒到足够的钱之后，你会先买下什么主题小屋？",
+            options: [
+                { text: "医务室", effects: [{ dim: "JC", delta: +3 }, { dim: "GL", delta: +3 }, { dim: "SJ", delta: +2 }] },
+                { text: "结伴野营/露天中庭", effects: [{ dim: "XR", delta: +1 }, { dim: "SH", delta: +1 }] },
+                { text: "寂静公墓/诡异荒野", effects: [{ dim: "FQ", delta: +2 }, { dim: "WP", delta: +2 }, { dim: "XW", delta: +1 }] },
+                { text: "汤泉小屋/小型露天泳池", effects: [{ dim: "JC", delta: +3 }] },
+                { text: "精装小屋/赏月露台", effects: [{ dim: "XR", delta: +1 }, { dim: "SJ", delta: +1 }] },
+                { text: "谜恋之屋/纯白出租公寓", effects: [{ dim: "YQ", delta: +5 }, { dim: "JC", delta: +2 }] },
+                { text: "我要迷宫小屋……", effects: [{ dim: "FQ", delta: +3 }, { dim: "GC", delta: +2 }] }
+            ]
+        },
+        { // 题9
             text: "你最希望膳食街回归什么老活动/功能？",
             options: [
-                { text: "音乐广场/图书馆广场什么时候返场？", effects: [{ dim: "LT", delta: +2 }, { dim: "SH", delta: +3 }, { dim: "AI", delta: +1 }] },
+                { text: "音乐广场/图书馆广场什么时候返场？", effects: [{ dim: "LT", delta: +2 }, { dim: "SH", delta: +3 }, { dim: "AI", delta: +1 }, { dim: "GL", delta: +2 }] },
                 { text: "艾弟还能打赢复活赛吗？", effects: [{ dim: "AI", delta: +2 }, { dim: "JR", delta: +1 }] },
                 { text: "去年的植树节愚人节复活节活动这一块谁给我补啊", effects: [{ dim: "SJ", delta: +2 }, { dim: "HS", delta: +2 }] },
                 { text: "还有谁记得人设水龙头、扇之取名器和领养机制吗？", effects: [,{ dim: "JR", delta: +2 }] },
                 { text: "啊？？你扇以前玩这么花？", effects: [{ dim: "XR", delta: +1 }, { dim: "XW", delta: +2 }] },
-                { text: "故事模式，虽然很奇葩但修好了应该会很好玩", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }, { dim: "AI", delta: +1 }] },
+                { text: "故事模式，虽然很奇葩但修好了应该会很好玩", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }, { dim: "AI", delta: +1 }, { dim: "JC", delta: +1 }] },
                 { text: "漫展/牢演，我们想你了。", effects: [{ dim: "HS", delta: +2 }, { dim: "JR", delta: +1 }] }
             ]
         },
-        { // 题8
+        { // 题10
             text: "关于膳食街，你现在想吐槽最多的是什么？",
             options: [
                 { text: "艾格！！又！！ooc！！了！！！", effects: [{ dim: "AI", delta: +3 }, { dim: "XW", delta: +1 }] },
@@ -524,7 +559,7 @@
                 { text: "后台挂着膳食街，一看电量全部掉光", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }] }
             ]
         },
-        { // 题9
+        { // 题11
             text: "你认为什么会成为你退扇的直接原因？",
             options: [
                 { text: "离那一天还早", effects: [{ dim: "XR", delta: +2 }, { dim: "SJ", delta: +1 }] },
@@ -536,7 +571,7 @@
                 { text: "有red带着名设来了我第一个跑", effects: [{ dim: "HS", delta: +2 }, { dim: "LT", delta: +1 }] }
             ]
         },
-        { // 题10
+        { // 题12
             text: " ",
             options: [
                 { text: "f5 f5 f5 f5", effects: [{ dim: "GC", delta: +2 }, { dim: "FQ", delta: +1 }] },
@@ -548,7 +583,7 @@
                 { text: "f12", effects: [{ dim: "GL", delta: +2 }] }
             ]
         },
-        { // 题11
+        { // 题13
             text: "你现在最期待扇开发出什么功能？",
             options: [
                 { text: "关系网/双简介/删对话或角色", effects: [{ dim: "XW", delta: +2 }, { dim: "HS", delta: +1 }, { dim: "SH", delta: +1 }] },
@@ -560,7 +595,7 @@
                 { text: "重新开放dlc投稿通道", effects: [{ dim: "HS", delta: +2 }, { dim: "JR", delta: +1 }] }
             ]
         },
-        { // 题12
+        { // 题14
             text: " ",
             options: [
                 { text: "咕咕嘎嘎！", effects: [{ dim: "SH", delta: +2 }, { dim: "SJ", delta: +1 }] },
@@ -568,13 +603,14 @@
                 { text: "________，____", effects: [{ dim: "KC", delta: +1 }, { dim: "TT", delta: +1 }] },
                 { text: "钝角", effects: [, { dim: "JR", delta: +1 }] },
                 { text: "嘎啦嘛！", effects: [{ dim: "GC", delta: +1 }, { dim: "TT", delta: +1 }] },
-                { text: "兄弟，香草泥", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }] },
+                { text: "兄弟，香草泥", effects: [{ dim: "XW", delta: +2 }, { dim: "JR", delta: +1 }, { dim: "JC", delta: +3 }] },
                 { text: "____，________", effects: [{ dim: "GL", delta: +2 }, { dim: "WP", delta: +1 }] }
             ]
         }
     ];
 
-    let answers = new Array(questions.length).fill(null);
+    
+    let answers = new Array(questions.length).fill(null).map(() => []);
     const ITEMS_PER_PAGE = 2;
     let currentPage = 0;
     let totalPages = Math.ceil(questions.length / ITEMS_PER_PAGE);
@@ -588,7 +624,7 @@
         
         for (let i = startIdx; i < endIdx; i++) {
             const q = questions[i];
-            const savedOptionIdx = answers[i];
+            const selectedIndices = answers[i] || [];   // 已选中的选项索引数组
             
             const qDiv = document.createElement('div');
             qDiv.className = 'question-item';
@@ -605,14 +641,18 @@
             const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
             q.options.forEach((opt, optIdx) => {
                 const label = document.createElement('label');
-                label.className = `likert-option ${savedOptionIdx === optIdx ? 'selected' : ''}`;
+                label.className = `likert-option ${selectedIndices.includes(optIdx) ? 'selected' : ''}`;
                 label.dataset.optIdx = optIdx;
                 
-                const radio = document.createElement('input');
-                radio.type = 'radio';
-                radio.name = `q${i}`;
-                radio.value = optIdx;
-                if (savedOptionIdx === optIdx) radio.checked = true;
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.name = `q${i}`;
+                checkbox.value = optIdx;
+                checkbox.checked = selectedIndices.includes(optIdx);
+                
+                checkbox.addEventListener('change', (e) => {
+                    updateAnswer(i, optIdx, e.target.checked);
+                });
                 
                 const letterSpan = document.createElement('div');
                 letterSpan.className = 'option-letter';
@@ -622,7 +662,7 @@
                 textSpan.className = 'option-text';
                 textSpan.innerText = opt.text;
                 
-                label.appendChild(radio);
+                label.appendChild(checkbox);
                 label.appendChild(letterSpan);
                 label.appendChild(textSpan);
                 optionsDiv.appendChild(label);
@@ -636,31 +676,46 @@
         renderPagination();
         document.getElementById('pageInfo').innerText = `第 ${currentPage+1} / ${totalPages} 页 (共 ${questions.length} 题)`;
     }
-    
+
+    function updateAnswer(qidx, optIdx, isChecked) {
+        if (isChecked) {
+            if (!answers[qidx].includes(optIdx)) {
+                answers[qidx].push(optIdx);
+            }
+        } else {
+            const index = answers[qidx].indexOf(optIdx);
+            if (index !== -1) answers[qidx].splice(index, 1);
+        }
+    }
+
     function bindOptionsClick() {
         const allOptionsContainers = document.querySelectorAll('.likert');
         allOptionsContainers.forEach(container => {
-            if (container._handler) container.removeEventListener('click', container._handler);
+            const oldHandler = container._clickHandler;
+            if (oldHandler) container.removeEventListener('click', oldHandler);
             const handler = (e) => {
                 const targetLabel = e.target.closest('.likert-option');
                 if (!targetLabel) return;
-                const optIdx = parseInt(targetLabel.dataset.optIdx);
-                const qidx = parseInt(container.dataset.qidx);
-                answers[qidx] = optIdx;
-                container.querySelectorAll('.likert-option').forEach(opt => opt.classList.remove('selected'));
-                targetLabel.classList.add('selected');
-                const radio = targetLabel.querySelector('input');
-                if (radio) radio.checked = true;
+                const checkbox = targetLabel.querySelector('input[type="checkbox"]');
+                if (!checkbox) return;
+                checkbox.checked = !checkbox.checked;
+                const changeEvent = new Event('change', { bubbles: true });
+                checkbox.dispatchEvent(changeEvent);
+                if (checkbox.checked) {
+                    targetLabel.classList.add('selected');
+                } else {
+                    targetLabel.classList.remove('selected');
+                }
             };
             container.addEventListener('click', handler);
-            container._handler = handler;
+            container._clickHandler = handler;
         });
     }
-    
+
     function scrollToTop() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    
+
     function renderPagination() {
         const container = document.getElementById('paginationButtons');
         container.innerHTML = '';
@@ -682,12 +737,16 @@
             submitBtn.innerText = '查看结果';
             submitBtn.style.background = '#e67e22';
             submitBtn.onclick = () => {
-                const unanswered = answers.some(a => a === null);
-                if (unanswered) {
-                    alert(`请完成所有题目（共 ${questions.length} 题），当前还有 ${answers.filter(a=>a===null).length} 题未答。`);
+                const hasEmpty = answers.some(selected => selected.length === 0);
+                if (hasEmpty) {
+                    alert(`请确保每道题至少选择一个选项。`);
                     return;
                 }
-                const allG = answers.every(idx => idx === 6);
+                if (isAllQuestionsFullySelected()) {
+                    showFullSelectResult();
+                    return;
+                }
+                const allG = answers.every(selected => selected.length === 1 && selected[0] === 6);
                 if (allG) {
                     showEasterEgg();
                 } else {
@@ -701,15 +760,15 @@
             nextBtn.onclick = () => {
                 const startIdx = currentPage * ITEMS_PER_PAGE;
                 const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, questions.length);
-                let currentPageUnanswered = false;
+                let currentPageEmpty = false;
                 for (let i = startIdx; i < endIdx; i++) {
-                    if (answers[i] === null) {
-                        currentPageUnanswered = true;
+                    if (answers[i].length === 0) {
+                        currentPageEmpty = true;
                         break;
                     }
                 }
-                if (currentPageUnanswered) {
-                    alert('请先完成本页所有题目再进入下一页');
+                if (currentPageEmpty) {
+                    alert('请先完成本页所有题目（至少选一个）再进入下一页');
                     return;
                 }
                 if (currentPage < totalPages - 1) {
@@ -726,7 +785,7 @@
         resetBtn.className = 'reset-btn';
         resetBtn.onclick = () => {
             if (confirm('重置将清除所有答案，确定吗？')) {
-                answers.fill(null);
+                answers = new Array(questions.length).fill(null).map(() => []);
                 currentPage = 0;
                 renderCurrentPage();
                 document.getElementById('resultArea').classList.add('hidden');
@@ -736,17 +795,15 @@
         };
         container.appendChild(resetBtn);
     }
-    
+
     function computeDimensionScores() {
         let scores = {};
-        for (let dim in dimensions) {
-            scores[dim] = 0;
-        }
+        for (let dim in dimensions) scores[dim] = 0;
         for (let i = 0; i < answers.length; i++) {
-            const optIdx = answers[i];
-            if (optIdx !== null) {
+            const selectedIndices = answers[i];
+            for (let optIdx of selectedIndices) {
                 const effects = questions[i].options[optIdx].effects;
-                if (effects && effects.length) {
+                if (effects) {
                     effects.forEach(effect => {
                         if (scores.hasOwnProperty(effect.dim)) {
                             scores[effect.dim] += effect.delta;
@@ -757,7 +814,7 @@
         }
         return scores;
     }
-    
+
     function getHighestDimension(scores) {
         let maxDim = null;
         let maxScore = -Infinity;
@@ -770,7 +827,8 @@
         }
         return { maxDim, maxScore };
     }
-    
+
+    // 显示结果（根据最高分维度）
     function showResultByHighestDimension() {
         const scores = computeDimensionScores();
         const { maxDim, maxScore } = getHighestDimension(scores);
@@ -797,7 +855,7 @@
             <button id="restartBtn" style="margin-top: 1rem;">重新测评</button>
         `;
         document.getElementById('restartBtn').onclick = () => {
-            answers.fill(null);
+            answers = new Array(questions.length).fill(null).map(() => []);
             currentPage = 0;
             document.getElementById('resultArea').classList.add('hidden');
             document.getElementById('welcomePage').classList.remove('hidden');
@@ -808,6 +866,53 @@
         };
     }
     
+    // 判断每道题是否都选中了全部7个选项
+    function isAllQuestionsFullySelected() {
+        for (let i = 0; i < questions.length; i++) {
+            const selected = answers[i];
+            // 如果某题未选或选中的数量不等于总选项数（目前固定为7），返回false
+            if (!selected || selected.length !== 7) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function showFullSelectResult() {
+        document.getElementById('surveyCard').classList.add('hidden');
+        const resultArea = document.getElementById('resultArea');
+        resultArea.classList.remove('hidden');
+        
+        // 你可以自定义全选结果的标题、代码、描述和图片
+        const fullSelectResult = {
+            title: "天才",
+            code: "ALL-IN",
+            description: "不是哥们，前面的普通题你全选我忍了，<br>怀旧题你全选我也忍了。<br>但是你抽象题也全选了是何意味？？？",
+            imageUrl: "https://s41.ax1x.com/2026/04/24/pefptqU.png"   
+        };
+        
+        const imgHtml = fullSelectResult.imageUrl ? `<img src="${fullSelectResult.imageUrl}" alt="全选插图" class="result-img">` : '';
+        
+        resultArea.innerHTML = `
+            <div class="result-title">${fullSelectResult.title}</div>
+            <div class="result-code">${fullSelectResult.code}</div>
+            ${imgHtml}
+            <div class="result-message">${fullSelectResult.description}</div>
+            <button id="restartBtn" style="margin-top: 1rem;">重新测评</button>
+        `;
+        document.getElementById('restartBtn').onclick = () => {
+            answers = new Array(questions.length).fill(null).map(() => []);
+            currentPage = 0;
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('surveyCard').classList.add('hidden');
+            document.getElementById('questionsArea').innerHTML = '';
+            document.getElementById('paginationButtons').innerHTML = '';
+            document.getElementById('pageInfo').innerText = '';
+        };
+    }
+
+    // 彩蛋显示（全选G）
     function showEasterEgg() {
         document.getElementById('surveyCard').classList.add('hidden');
         const resultArea = document.getElementById('resultArea');
@@ -823,7 +928,7 @@
             <button id="restartBtn" style="margin-top: 1rem;">重新测评</button>
         `;
         document.getElementById('restartBtn').onclick = () => {
-            answers.fill(null);
+            answers = new Array(questions.length).fill(null).map(() => []);
             currentPage = 0;
             document.getElementById('resultArea').classList.add('hidden');
             document.getElementById('welcomePage').classList.remove('hidden');
@@ -833,13 +938,14 @@
             document.getElementById('pageInfo').innerText = '';
         };
     }
-    
+
+    // 初始化
     function init() {
         const startBtn = document.getElementById('startBtn');
         startBtn.addEventListener('click', () => {
             document.getElementById('welcomePage').classList.add('hidden');
             document.getElementById('surveyCard').classList.remove('hidden');
-            answers.fill(null);
+            answers = new Array(questions.length).fill(null).map(() => []);
             currentPage = 0;
             renderCurrentPage();
             document.getElementById('resultArea').classList.add('hidden');
